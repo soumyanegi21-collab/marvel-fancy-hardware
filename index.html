@@ -253,18 +253,24 @@ dialog{border-radius:3px;background:#24211e}
 footer{border-color:var(--line)}
 .wa{border-radius:2px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
 .rv{transform:translateY(28px)}
-@media(max-width:800px){
- nav .wrap{height:68px;padding:0 18px;gap:16px}
- nav b{font-size:17px}
+.nav-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;background:transparent;border:1px solid rgba(244,233,220,.38);border-radius:2px;color:var(--cream);cursor:pointer;flex:none}
+.nav-toggle svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+@media(max-width:960px){
+ nav .wrap{height:68px;padding:0 18px;gap:12px;position:relative}
  nav .logo svg{width:34px;height:34px}
- nav div{max-width:52vw;gap:15px;scrollbar-width:none}
- nav div::-webkit-scrollbar{display:none}
- nav div a{font-size:12px}
- nav a[href="#bulk"]{padding:8px 12px}
- .hero{height:auto;min-height:0;padding:100px 0 36px;display:flex;flex-direction:column;align-items:center}
- .hero .wrap{min-height:0;flex:1;padding:68px 22px 0}
- .hero h1{font-size:clamp(58px,13vw,94px)}
- .scene-device{width:112px;height:238px;border-radius:17px}
+ nav b{font-size:17px}
+ .nav-toggle{display:inline-flex}
+ nav #nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;max-width:none;background:rgba(20,18,16,.97);border-bottom:1px solid var(--line);padding:8px 18px 16px;box-shadow:0 18px 40px rgba(0,0,0,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+ nav.open #nav-links{display:flex}
+ nav #nav-links a{display:flex;align-items:center;min-height:44px;padding:10px 4px;font-size:15px;border-bottom:1px solid rgba(239,226,210,.08)}
+ nav #nav-links a:last-child{border-bottom:0}
+ nav #nav-links a[href="#bulk"]{margin-top:8px;justify-content:center;padding:12px 18px;border:1px solid rgba(244,233,220,.75);border-radius:2px}
+}
+@media(max-width:800px){
+ .hero{height:auto;min-height:0;padding:88px 0 40px;display:flex;flex-direction:column;align-items:center}
+ .hero .wrap{min-height:0;flex:1;padding:48px 20px 0}
+ .hero h1{font-size:clamp(44px,12vw,76px)}
+ .scene-device{width:112px;height:238px;border-radius:17px;left:50%;top:42%;opacity:.38}
  .scene-device::before{inset:7px;border-radius:12px}
  .device-screen{top:24px;width:60px;height:38px}
  .device-screen::before{width:18px;height:18px}
@@ -273,36 +279,41 @@ footer{border-color:var(--line)}
  .device-lever{width:88px;height:13px}
  .device-lever::before{left:-7px;top:-6px;width:24px;height:25px}
  .device-lever::after{right:7px;top:3px;width:6px;height:6px}
- .scene-orbit{left:50%;width:110vw;height:44vw;top:36%}
- .scene-orbit.orbit-inner{left:50%;width:88vw;height:33vw;top:36%}
- .scene-device{left:50%;top:36%}
- .scene-caption{left:50%;top:calc(36% + 152px);font-size:7px;letter-spacing:.2em}
- .scene-halo{left:50%;top:36%;width:95vw}
+ .scene-orbit{left:50%;width:110vw;height:44vw;top:42%;opacity:.55}
+ .scene-orbit.orbit-inner{left:50%;width:88vw;height:33vw;top:42%;opacity:.55}
+ .scene-caption{display:none}
+ .scene-halo{left:50%;top:42%;width:95vw;opacity:.6}
  .scene-grid{bottom:-20%;height:55%;background-size:42px 42px}
- .hero .cta{gap:9px}
- .hero .btn{min-width:0;padding:13px 16px}
+ .hero .cta{gap:10px}
+ .hero .btn{min-width:0;min-height:48px;padding:13px 16px;display:inline-flex;align-items:center;justify-content:center}
+ .btn.sm{min-height:44px;padding:10px 14px;display:inline-flex;align-items:center;justify-content:center}
+ .sw{gap:10px;flex-wrap:wrap}
+ .sw button{width:44px;height:44px}
  .stats{gap:18px}
  .stats b{font-size:19px}
- .finish{position:relative;left:auto;bottom:auto;margin:30px auto 0;width:min(340px,calc(100% - 40px))}
+ .finish{position:relative;left:auto;bottom:auto;margin:28px auto 0;width:min(340px,calc(100% - 40px))}
  .gal{grid-template-columns:1fr}
  .gal figure img{height:55vh}
  .tools{grid-template-columns:1fr 1fr}
  .tools input{grid-column:1/-1}
  .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+ .wa{padding:10px 14px;font-size:13px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+ #bulk{padding-bottom:96px}
+ footer{padding:28px 0 calc(92px + env(safe-area-inset-bottom,0px))}
 }
 @media(max-width:480px){
  nav .wrap{gap:10px}
  nav .logo{gap:7px}
- nav b{font-size:14px}
- nav .logo small{font-size:7px}
- nav div{max-width:48vw}
- .hero{min-height:0}
- .hero h1{font-size:clamp(54px,14vw,72px)}
- .hero .cta{max-width:340px}
+ nav b{font-size:15px}
+ nav .logo small{font-size:7.5px}
+ .hero{min-height:0;padding:84px 0 36px}
+ .hero .wrap{padding:36px 18px 0}
+ .hero h1{font-size:clamp(40px,12.5vw,60px)}
+ .hero .cta{max-width:340px;width:100%}
  .hero .btn{flex:1 1 145px}
  .stats{gap:14px}
  .stats b{font-size:17px}
- .stats div{font-size:10px}
+ .stats div{font-size:11px}
  .tools{grid-template-columns:1fr}
  .tools input{grid-column:auto}
  .grid{grid-template-columns:1fr}
@@ -316,7 +327,7 @@ footer{border-color:var(--line)}
 </style>
 </head>
 <body id="top">
-<nav><div class="wrap"><a class="logo" href="#top"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9844f"/><stop offset="1" stop-color="#8b4a2b"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="11" fill="url(#lg1)"/><path d="M12 33V14l12 13 12-13v19" fill="none" stroke="#f2d3b8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="11" y="38" width="26" height="3" rx="1.5" fill="#f2d3b8"/></svg><span><b>MARVEL</b><small>FANCY HARDWARE</small></span></a><div><a href="#tryon">Try on door</a><a href="#gallery">Showroom</a><a href="#catalog">Catalog</a><a href="#project">Project list</a><a href="#bulk">Bulk quote</a><a href="#track">Track order</a><a href="#visit">Visit</a></div></div></nav>
+<nav id="site-nav"><div class="wrap"><a class="logo" href="#top"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9844f"/><stop offset="1" stop-color="#8b4a2b"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="11" fill="url(#lg1)"/><path d="M12 33V14l12 13 12-13v19" fill="none" stroke="#f2d3b8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="11" y="38" width="26" height="3" rx="1.5" fill="#f2d3b8"/></svg><span><b>MARVEL</b><small>FANCY HARDWARE</small></span></a><button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div id="nav-links"><a href="#tryon">Try on door</a><a href="#gallery">Showroom</a><a href="#catalog">Catalog</a><a href="#project">Project list</a><a href="#bulk">Bulk quote</a><a href="#track">Track order</a><a href="#visit">Visit</a></div></div></nav>
 
 <header class="hero"><div class="hero-scene" aria-hidden="true"><div class="scene-grid"></div><div class="scene-halo"></div><div class="scene-orbit"></div><div class="scene-orbit orbit-inner"></div><div class="scene-device"><div class="device-screen"></div><div class="device-keypad"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="device-lever"></div></div><div class="scene-caption">Precision hardware · engineered for the future</div></div><div class="wrap">
 <div>
@@ -590,6 +601,14 @@ if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
  fin.addEventListener("pointerleave",()=>fin.style.transform="");
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
  document.querySelectorAll("section .wrap>*").forEach(el=>{el.classList.add("rv");io.observe(el)});
+}
+const navEl=$("#site-nav"),navBtn=$("#nav-toggle");
+if(navEl&&navBtn){
+ const setMenu=open=>{navEl.classList.toggle("open",open);navBtn.setAttribute("aria-expanded",String(open))};
+ navBtn.onclick=()=>setMenu(!navEl.classList.contains("open"));
+ document.querySelectorAll("#nav-links a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
+ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
+ addEventListener("resize",()=>{if(innerWidth>960)setMenu(false)});
 }
 </script>
 </body>
